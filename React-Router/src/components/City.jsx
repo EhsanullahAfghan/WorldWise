@@ -1,6 +1,5 @@
 import { useParams } from "react-router-dom";
 import styles from "./City.module.css";
-import { useEffect, useState } from "react";
 
 const formatDate = (date) =>
   new Intl.DateTimeFormat("en", {
@@ -21,24 +20,10 @@ function City() {
 
   const { cityName, emoji, date, notes } = currentCity;
 
-  const [currentCitys, setCurrentCity] = useState();
   const { id } = useParams();
 
-  useEffect(
-    function () {
-      async function PushingData() {
-        if (id) {
-          setCurrentCity(id);
-        }
-      }
-
-      PushingData();
-    },
-    [currentCitys],
-  );
-
   return (
-    <h2>City {currentCitys}</h2>
+    <h2>City {id}</h2>
     // <div className={styles.city}>
     //   <div className={styles.row}>
     //     <h6>City name</h6>
