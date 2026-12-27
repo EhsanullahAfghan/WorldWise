@@ -8,6 +8,7 @@ import Login from "./pages/Login";
 import CityList from "./components/CityList";
 import CountriesList from "./components/CountriesList";
 import City from "./components/City";
+import Form from "./components/Form";
 
 const BASE_URL = "http://localhost:5000";
 
@@ -54,6 +55,8 @@ const App = () => {
             path="countries"
             element={<CountriesList cities={cities} Loading={Loading} />}
           />
+
+          <Route path="Form" element={<Form />} />
         </Route>
 
         <Route path="*" element={<h1>Page Not Found</h1>} />
